@@ -98,3 +98,10 @@ body{background:#102225;color:#f4f1e7}
 .button{background:#d8e2d8;border-color:#d8e2d8;color:#173335}
 .button:hover{background:#e6ede4;color:#173335}
 .gym-day.done{background:#cad9cc;color:#183034}
+.home-menu.is-ready a{transition:color .32s ease,transform .42s cubic-bezier(.22,1,.36,1),text-shadow .32s ease}
+.home-menu.is-ready a::before{clip-path:inset(0 100% 0 0);opacity:0;transform:none;transition:clip-path .48s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.home-menu.is-ready a:not(.is-selected){color:#dce6e1;text-shadow:0 3px 11px #061417a6;transform:none}
+.home-menu.is-ready a:not(.is-selected)::before{opacity:0;clip-path:inset(0 100% 0 0)}
+.home-menu.is-ready a.is-selected{color:#102427;text-shadow:none;transform:translateX(3px)}
+.home-menu.is-ready a.is-selected::before{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+@media(prefers-reduced-motion:reduce){.home-menu.is-ready a,.home-menu.is-ready a::before{transition:none}}
