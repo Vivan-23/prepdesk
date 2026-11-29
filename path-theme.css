@@ -104,4 +104,4 @@ body{background:#102225;color:#f4f1e7}
 .home-menu.is-ready a:not(.is-selected)::before{opacity:0;clip-path:inset(0 100% 0 0)}
 .home-menu.is-ready a.is-selected{color:#102427;text-shadow:none;transform:translateX(3px)}
 .home-menu.is-ready a.is-selected::before{opacity:1;clip-path:inset(0 0 0 0);transform:none}
-@media(prefers-reduced-motion:reduce){.home-menu.is-ready a,.home-menu.is-ready a::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.home-menu.is-ready a{transition:color .25s ease;text-shadow:none}.home-menu.is-ready a::before{transition:opacity .25s ease}}

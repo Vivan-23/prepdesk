@@ -1,7 +1,7 @@
-const CACHE = "prepdesk-shell-v18";
+const CACHE = "prepdesk-shell-v19";
 const APP_FILES = [
   "./", "./index.html", "./today.html", "./records.html", "./habits.html", "./gym.html", "./conversation.html", "./conversation-practice.html", "./path-settings.html", "./aptitude.html", "./engineer.html",
-  "./journey.css?v=2", "./path-theme.css?v=3", "./chapter-theme.css?v=5", "./schedule-core.js?v=1", "./journey-data.js?v=2", "./journey.js?v=4", "./gym-view.js?v=1",
+  "./journey.css?v=2", "./path-theme.css?v=4", "./chapter-theme.css?v=5", "./schedule-core.js?v=1", "./journey-data.js?v=2", "./journey.js?v=4", "./gym-view.js?v=1",
   "./assets/sword-path.png", "./assets/brush-stroke.svg", "./assets/home-menu-brush.svg", "./home-menu.js?v=1", "./engineer.css?v=1", "./engineer.js?v=3", "./styles.css?v=20261112-reading1", "./app.js?v=20261129-chapters2", "./manifest.webmanifest", "./icon.svg",
   "./data/quant.json?v=20261105-audited4", "./data/reasoning.json?v=20261105-audited4", "./data/verbal.json?v=20261105-audited4", "./data/original.json?v=20261129-original1", "./data/interview_prompts.json?v=20261105-interview1"
 ];
