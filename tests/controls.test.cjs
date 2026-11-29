@@ -71,6 +71,8 @@ test('Engineer OS views and key buttons respond without changing required consis
       setInterval() {},
     };
     vm.createContext(context);
+    context.window = context;
+    vm.runInContext(read('schedule-core.js'), context);
     vm.runInContext(source, context);
     return { context, listeners, html: () => html };
   }

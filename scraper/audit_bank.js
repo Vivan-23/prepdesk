@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const files = ["data/quant.json", "data/reasoning.json", "data/verbal.json"];
+const files = ["data/quant.json", "data/reasoning.json", "data/verbal.json", "data/original.json"];
 const questions = files.flatMap(file => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
 const interviewPrompts = JSON.parse(fs.readFileSync(path.join(root, "data/interview_prompts.json"), "utf8"));
 const failures = [];
@@ -20,7 +20,7 @@ for (const q of questions) {
   if (!q.question?.trim()) failures.push(`${q.id}: empty question`);
   if (!Array.isArray(q.options) || q.options.length < 2 || q.options.some(option => !String(option).trim())) failures.push(`${q.id}: invalid options`);
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.options || []).length) failures.push(`${q.id}: invalid answer index`);
-  if (!q.source || !q.url) failures.push(`${q.id}: missing source attribution`);
+  if (!q.source || (!q.url && !q.source.startsWith("Original"))) failures.push(`${q.id}: missing source attribution`);
   else sources.add(q.source);
   if (!Array.isArray(q.images)) failures.push(`${q.id}: images must be an array`);
   for (const image of q.images || []) {

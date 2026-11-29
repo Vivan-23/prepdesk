@@ -1,6 +1,8 @@
 # Placement Aptitude and Reasoning Practice Dataset
 
-**Total: 1855 answer-indexed questions** (1543 quantitative, 188 reasoning, 124 verbal). The original 500–600 item practice target is exceeded.
+**Total: 2775 answer-indexed questions** (1843 quantitative, 688 reasoning, 244 verbal). This includes 920 newly authored questions with worked explanations: 300 quantitative, 500 reasoning, and 120 verbal. The existing 1855-item source bank remains intact.
+
+The counts below describe the original 1855-item source bank. The authored items add percentages, ratios, averages, series, direction sense, coding, synonyms, and antonyms. Run `node scraper/build_original_bank.cjs` to regenerate `data/original.json` and `node scraper/audit_bank.js` to check the combined bank.
 
 ## Counts by topic
 

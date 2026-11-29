@@ -1,8 +1,8 @@
-# Prepdesk · Placement Practice
+# The Path · Daily Journey
 
-Prepdesk is a personal study website for the 1,855-question placement aptitude bank. Your question bank, answer history, session history, review schedule, plan, and coach chat are stored in IndexedDB in this browser. There is no database account or server database to set up.
+The Path opens on a story-inspired Home screen. Its Aptitude chapter contains a 2,775-question practice bank. The other chapters are Engineer OS, Gym, Habits, and Conversation skills. **Start My Day** lists work across chapters; **The Chronicle** brings their saved records together. Everything stays in this browser unless you explicitly use the optional Groq coach.
 
-## Open Prepdesk on this PC
+## Open The Path on this PC
 
 1. Open PowerShell in this project folder.
 2. Run `.\serve.ps1`.
@@ -11,12 +11,19 @@ Prepdesk is a personal study website for the 1,855-question placement aptitude b
 
 The local server only serves the app, question JSON, and figure files to your browser. Study progress is saved by the browser itself. The app can be installed from the browser menu as an app on this PC.
 
-## Start practising
+## Start the day
+
+- Open **Start My Day** to see scheduled Aptitude, Engineer OS, Gym, Conversation, and custom habit tasks.
+- Mark a task complete, partial, in progress, or skipped. Gym and Conversation logs automatically complete their day's task.
+- Open **Settings** from Home to set weekly frequency and session length. Gym schedules only Tuesday through Sunday. Weekends count like weekdays.
+- Engineer OS has its own activity-day targets, including DSA at four or five days per week. Change these in Engineer OS Settings.
+
+## Practise Aptitude
 
 - Choose a 20-minute warm-up, a 45-minute session, or a 120-minute deep-practice block.
 - Practise all subjects, one subject, selected topics, or a ready-made combination such as Data Interpretation or Reasoning & Patterns.
 - Due questions you previously missed are placed near the start of sessions. A correct review moves the next review farther out; a wrong answer comes back in the next session.
-- The month planner builds a 30-day schedule across the full question-bank syllabus. Its default is five study days per week and 45 minutes per session; both can be changed.
+- The Aptitude chapter focuses on practice and progress. Its old month plans remain in local history, while the Home page now manages daily commitments.
 - The dashboard tracks questions, accuracy, study time, current review work, and topic coverage.
 
 ## Practise interview answers out loud
@@ -42,7 +49,7 @@ The article title, link, review, and optional transcript are saved in IndexedDB 
 1. Open **Settings** in Prepdesk.
 2. Paste your Groq API key and save it.
 3. Keep the default model or enter another model available to your Groq account. Use **Test connection** to check it.
-4. Open **Groq coach** and ask about weak topics, recurring mistakes, or your month plan.
+4. Open **Groq coach** and ask about weak topics or recurring mistakes.
 
 The coach retrieves topic results, recent wrong answers, and relevant question explanations from IndexedDB before sending a compact context directly from your browser to Groq. The API key stays in this browser’s IndexedDB and is excluded from progress backups. This is intended for your personal browser profile, not a shared computer. Groq model names and availability can change; the model field is editable.
 
@@ -50,10 +57,17 @@ The coach retrieves topic results, recent wrong answers, and relevant question e
 
 In **Settings**, download a JSON backup to save your answers, reviews, sessions, plans, interview feedback, and reading recall. The backup does not include your Groq key. Restore a Prepdesk backup from the same Settings page. **Clear my progress** removes the study history but leaves the question bank in place.
 
+## Gym and other chapters
+
+- **Gym:** add equipment, including custom exercises; generate a muscle-specific plan; log lifted weight, reps and bodyweight. The planner names any uncovered muscle parts. Optional Groq review uses only your selected plan and relevant logs.
+- **Habits:** add a ritual with its own days and minutes. Pause it when needed.
+- **Conversation:** practise a prompt and save a reflection and next improvement.
+- **The Chronicle:** filter records from all chapters in one place. Each chapter still owns its records.
+
 ## Project files
 
-- `index.html`, `styles.css`, and `app.js` make up the website.
-- `data/quant.json`, `data/reasoning.json`, and `data/verbal.json` are the source question records. The browser imports them into IndexedDB the first time it opens the current bank version.
+- `index.html` and `journey.js` power Home and the new chapters. `aptitude.html`, `styles.css`, and `app.js` power Aptitude.
+- `data/quant.json`, `data/reasoning.json`, `data/verbal.json`, and `data/original.json` are the question records. The browser imports them into IndexedDB the first time it opens the current bank version.
 - `data/images/` contains local question diagrams used by the website.
 - `data/sources/` contains the supplied PDFs used to build the question bank.
 - `data/REPORT.md` summarizes question coverage and data limitations.
