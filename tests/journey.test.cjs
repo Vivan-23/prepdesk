@@ -6,14 +6,14 @@ const vm=require('node:vm');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 
 function boot(page='gym'){
-  const storage=new Map(),events={},root={innerHTML:'',addEventListener:(type,fn)=>events[type]=fn};
-  const context={window:null,document:{body:{dataset:{page}},getElementById:id=>id==='journey-app'?root:null},localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},navigator:{},location:{pathname:`/${page}.html`},crypto:{randomUUID:()=>String(Math.random())},Intl,Date,Math,URL,Blob,console};
+  const storage=new Map(),events={},root={innerHTML:'',addEventListener:(type,fn)=>events[type]=fn},recordsList={innerHTML:'',addEventListener(){}},timeline={innerHTML:''};
+  const context={window:null,document:{body:{dataset:{page}},getElementById:id=>id==='journey-app'?root:id==='records-list'?recordsList:id==='timeline'?timeline:null},localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},navigator:{},location:{pathname:`/${page}.html`},crypto:{randomUUID:()=>String(Math.random())},Intl,Date,Math,URL,Blob,console};
   context.window=context;
   vm.createContext(context);
   vm.runInContext(read('schedule-core.js'),context);
   vm.runInContext(read('journey-data.js'),context);
   vm.runInContext(read('journey.js').replace(/\}\)\(\);\s*$/,'globalThis.journeyTest={makePlan};})();'),context);
-  return {context,storage,root,events};
+  return {context,storage,root,recordsList,events};
 }
 
 test('weekly quotas include weekends and gym never schedules Monday',()=>{
@@ -48,4 +48,12 @@ test('every chapter renders its main controls',()=>{
     assert.ok(root.innerHTML.length>300,page);
     assert.ok(root.innerHTML.includes('The Path'),page);
   }
+});
+
+test('Chronicle renders combined schedule summary and timeline',async()=>{
+  const {root,recordsList}=boot('records');
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(root.innerHTML,/last 7 days/);
+  assert.match(root.innerHTML,/records-list/);
+  assert.match(recordsList.innerHTML,/timeline/);
 });
