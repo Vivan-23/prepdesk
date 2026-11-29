@@ -20,7 +20,14 @@
  async function api(path,body,method='GET'){
   return raw('/rest/v1/'+path,body,await token(),method);
  }
- function show(){if(!account)return;
+ function show(){
+  const name=document.getElementById('home-user-name'),detail=document.getElementById('home-user-detail'),initial=document.getElementById('home-user-initial');
+  if(name&&detail&&initial){
+   const user=session?.user,display=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email;
+   name.textContent=display||'Sign in';detail.textContent=user?'Manage account & sync':'Save your progress online';initial.textContent=display?display[0].toUpperCase():'↗';
+   name.title=user?.email||'Sign in to The Path';
+  }
+  if(!account)return;
   account.innerHTML=`<div role="status">${E(message)}</div>${session?`<p>Signed in as <strong>${E(session.user?.email||'your account')}</strong></p><p class="small muted">Account ID: ${E(session.user.id)}</p><p>Sync sends your daily activity records to your private cloud history. Download a backup before switching devices.</p><div class="vocab-actions"><button class="button" data-cloud="sync">Sync activities</button><button class="button outline" data-cloud="backup">Back up browser records</button><button class="button outline" data-cloud="download">Download latest cloud backup</button><button class="button outline" data-cloud="auto">${localStorage.getItem("path-cloud-auto:"+session.user.id)==="yes"?"Pause automatic sync":"Enable automatic sync"}</button><button class="text-button" data-cloud="out">Sign out</button></div>`:`<form id="cloud-login"><div class="field"><label for="cloud-email">Email</label><input type="email" id="cloud-email" name="email" autocomplete="email" required></div><button class="button">Send sign-in link</button><p class="small muted">Open the email link on this device to sign in. Records upload when you choose Sync or Back up.</p></form>`}`;
   account.querySelectorAll('button').forEach(b=>b.disabled=busy);
  }
@@ -36,13 +43,27 @@
   for(const [kind,items] of [['interview',prep?.interviewRecords],['reading',prep?.readingRecords]])for(const x of items||[])add(kind+':'+x.id,date(x.createdAt||x.date),'conversation',x.articleTitle||x.title||kind,'logged',x);
   const allowed=['aptitude','engineering','gym','habits','conversation'];return [...rows.values()].filter(x=>allowed.includes(x.module)&&['pending','in-progress','completed','partial','skipped','logged'].includes(x.status));
  }
+ async function readPractice(){
+  if(window.JourneyData?.prepdeskRecords)return window.JourneyData.prepdeskRecords();
+  if(typeof indexedDB==='undefined')return {};
+  return new Promise((resolve,reject)=>{
+   const req=indexedDB.open('prepdesk-local');let absent=false;
+   req.onupgradeneeded=()=>{absent=true;req.transaction.abort();};
+   req.onerror=()=>absent?resolve({}):reject(Error('Could not read practice records for cloud sync.'));
+   req.onsuccess=async()=>{const db=req.result;try{
+    const read=name=>new Promise((done,fail)=>{if(!db.objectStoreNames.contains(name))return done([]);const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>done(r.result);r.onerror=()=>fail(Error('Practice records could not be read.'));});
+    const [attempts,sessions,plans,settings]=await Promise.all(['attempts','sessions','plans','settings'].map(read));
+    const map=Object.fromEntries(settings.map(x=>[x.key,x.value]));resolve({attempts,sessions,plans,interviewRecords:map.interviewRecords||[],readingRecords:map.readingRecords||[]});
+   }catch(e){reject(e);}finally{db.close();}};
+  });
+ }
  async function snapshot(){
   const local={};for(const key of ['journey-hub-v1','engineer-os-v1']){const value=localStorage.getItem(key);if(value)local[key]=JSON.parse(value);}
-  const prep=await window.JourneyData.prepdeskRecords();
+  const prep=await readPractice();
   return {version:1,createdAt:new Date().toISOString(),local,practice:prep};
  }
  async function sync(){
-  const payload=await snapshot(),rows=collect(payload.local['journey-hub-v1']||window.JourneyData.data,payload.local['engineer-os-v1'],payload.practice);
+  const payload=await snapshot(),rows=collect(payload.local['journey-hub-v1']||window.JourneyData?.data||{},payload.local['engineer-os-v1'],payload.practice);
   for(let i=0;i<rows.length;i+=100)await api('path_activities?on_conflict=user_id,source,external_id',rows.slice(i,i+100).map(r=>({...r,user_id:session.user.id})),'POST');
   return rows.length;
  }
