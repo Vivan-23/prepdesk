@@ -46,6 +46,23 @@ test('New prompt never repeats the visible prompt when alternatives exist', () =
   assert.equal(chooseInterviewPrompt('all', first.id).id, first.id);
 });
 
+test('speaking practice lives in Conversation and Aptitude has no Engineer shortcut', () => {
+  const source=read('app.js').replace(/\binit\(\);\s*\}\)\(\);\s*$/,'globalThis.chapterTest={state,shell};})();');
+  function view(mode,search){
+    const context={document:{body:{dataset:{mode}},addEventListener(){}},location:{search},crypto:{randomUUID:()=>"test"},Math,URLSearchParams,Date,Intl};
+    vm.createContext(context);vm.runInContext(source,context);
+    return {page:context.chapterTest.state.page,html:context.chapterTest.shell('')};
+  }
+  const aptitude=view('aptitude','');
+  assert.equal(aptitude.page,'dashboard');
+  assert.ok(!aptitude.html.includes('href="engineer.html"'));
+  assert.ok(!aptitude.html.includes('Interview practice'));
+  const conversation=view('conversation','?view=reading');
+  assert.equal(conversation.page,'reading');
+  assert.ok(conversation.html.includes('Interview practice'));
+  assert.ok(conversation.html.includes('Read & recall'));
+});
+
 test('Engineer OS views and key buttons respond without changing required consistency', () => {
   const source = read('engineer.js').replace(
     /\}\)\(\);\s*$/,

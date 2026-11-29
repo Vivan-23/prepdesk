@@ -16,7 +16,7 @@ The deployed site is a public static website unless access controls are configur
 
 ## Reading recall
 
-**Read & recall** links to the Aevy curated reading board. Prepdesk stores the title and optional direct link you enter, plus your spoken recall and review; it does not scrape or copy article text.
+**Interview practice** and **Read & recall** now open from the Conversation chapter. Their earlier reviews remain in the same browser store. Read & recall links to the Aevy curated reading board; The Path stores the title, optional link, spoken recall and review, without copying the article.
 
 See [HOW_TO_USE.md](HOW_TO_USE.md) for the full practice and backup workflow.
 
@@ -26,4 +26,4 @@ Open `engineer.html` from Home to use the 180-day engineering challenge. Its sta
 
 ## Training Grounds
 
-Enter the equipment available at your gym, including custom machines and movements. Workout plans use only recorded equipment, list sets, reps, rest and last logged load, and explicitly identify muscle parts that cannot be covered by the current list. Log sessions and bodyweight to track progression. **Review with Groq coach** is optional and uses the key saved in Aptitude Settings; the request includes the selected plan and relevant local training logs only when clicked.
+The gym dashboard starts with a typical equipment preset: dumbbells, bench, cable machine, Smith machine, lat pulldown and other common machines. Open **Equipment & machines** to remove anything your gym lacks or add custom movements. Workout plans use only selected equipment, list sets, reps, rest and last logged load, and identify muscle parts the setup cannot cover. Log sessions and bodyweight to track progression. **Review with Groq coach** is optional and uses the key saved in Aptitude Settings; the request includes the selected plan and relevant local training logs only when clicked.

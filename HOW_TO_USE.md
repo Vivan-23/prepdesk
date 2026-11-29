@@ -28,7 +28,7 @@ The local server only serves the app, question JSON, and figure files to your br
 
 ## Practise interview answers out loud
 
-1. Open **Interview practice** and choose behavioral, guesstimate, what-if, personal, ethics, or pressure prompts.
+1. Open **Conversation → Interview practice** and choose behavioral, guesstimate, what-if, personal, ethics, or pressure prompts.
 2. Copy the ChatGPT voice prompt, paste it into ChatGPT, then switch to voice/transcription and answer aloud.
 3. Ask ChatGPT to return the requested scorecard. Paste its review back into Prepdesk; add the answer transcript too if you want a more evidence-based assessment.
 4. **Review & save with my model** sends the prompt, ChatGPT feedback, optional transcript, and compact aptitude/interview progress context to the Groq model selected in Settings. Prepdesk saves the normalized six-skill scorecard, feedback, and optional transcript in IndexedDB.
@@ -37,7 +37,7 @@ Scores cover relevance, structure, specificity, reasoning, communication, and re
 
 ## Read an article and practise recalling it
 
-1. Open **Read & recall**, then choose any article from the linked Aevy reading board. The board opens in a new tab; Prepdesk does not import or reproduce the articles.
+1. Open **Conversation → Read & recall**, then choose any article from the linked Aevy reading board. The board opens in a new tab; The Path does not import or reproduce the articles.
 2. Read the article, return to Prepdesk, and enter its title. Paste the direct article link too if you want ChatGPT to try checking details after you finish speaking.
 3. Copy the spoken-recall prompt into ChatGPT voice/transcription. Explain the article from memory before asking for feedback.
 4. Paste ChatGPT’s review and, if available, the speech transcript into Prepdesk. **Review & save with my model** uses the selected Groq model to assess main idea, key ideas, accuracy, structure, own-words explanation, and critical thinking.
@@ -59,7 +59,7 @@ In **Settings**, download a JSON backup to save your answers, reviews, sessions,
 
 ## Gym and other chapters
 
-- **Gym:** add equipment, including custom exercises; generate a muscle-specific plan; log lifted weight, reps and bodyweight. The planner names any uncovered muscle parts. Optional Groq review uses only your selected plan and relevant logs.
+- **Gym:** begin with a common-equipment preset, then open the collapsed **Equipment & machines** panel to remove missing machines or add custom exercises. Generate a muscle-specific plan, log lifted weight, reps and bodyweight. The planner names any uncovered muscle parts. Optional Groq review uses only your selected plan and relevant logs.
 - **Habits:** add a ritual with its own days and minutes. Pause it when needed.
 - **Conversation:** practise a prompt and save a reflection and next improvement.
 - **The Chronicle:** filter records from all chapters in one place. Each chapter still owns its records.

@@ -4,8 +4,9 @@
   const KEY="journey-hub-v1";
   const S=window.JourneySchedule;
   const modules={aptitude:"Aptitude",gym:"Gym",conversation:"Conversation skills"};
-  const seed=()=>({version:1,config:{aptitude:{frequency:4,minutes:30,allowed:[0,1,2,3,4,5,6]},gym:{frequency:4,minutes:60,allowed:[1,2,3,4,5,6]},conversation:{frequency:3,minutes:15,allowed:[0,1,2,3,4,5,6]}},checks:{},habits:[],gym:{equipment:[],goal:"",avoid:"",logs:[],plans:[],bodyweight:[]},conversation:{logs:[]}});
-  function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(!saved)return seed();if(!valid(saved))throw Error("invalid data structure");return saved;}catch(error){throw Error(`Could not read your Home data: ${error.message}. Export or inspect it before clearing browser storage.`);}}
+  const standardEquipment=["Dumbbells","Bench","Cable machine","Smith machine","Lat pulldown","Seated row","Chest press","Leg press","Leg curl","Leg extension","Calf raise","Shoulder press","Barbell","Pull-up bar"];
+  const seed=()=>({version:1,config:{aptitude:{frequency:4,minutes:30,allowed:[0,1,2,3,4,5,6]},gym:{frequency:4,minutes:60,allowed:[1,2,3,4,5,6]},conversation:{frequency:3,minutes:15,allowed:[0,1,2,3,4,5,6]}},checks:{},habits:[],gym:{equipment:standardEquipment.map(name=>({name})),equipmentConfigured:true,goal:"",avoid:"",logs:[],plans:[],bodyweight:[]},conversation:{logs:[]}});
+  function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(!saved)return seed();if(!valid(saved))throw Error("invalid data structure");if(!saved.gym.equipmentConfigured){if(!saved.gym.equipment.length&&!saved.gym.logs.length)saved.gym.equipment=standardEquipment.map(name=>({name}));saved.gym.equipmentConfigured=true;localStorage.setItem(KEY,JSON.stringify(saved));}return saved;}catch(error){throw Error(`Could not read your Home data: ${error.message}. Export or inspect it before clearing browser storage.`);}}
   function valid(x){return x?.version===1&&x.config&&x.checks&&typeof x.checks==="object"&&Array.isArray(x.habits)&&x.gym&&Array.isArray(x.gym.logs)&&Array.isArray(x.gym.equipment)&&x.conversation&&Array.isArray(x.conversation.logs);}
   let data=load();
   const save=()=>localStorage.setItem(KEY,JSON.stringify(data));

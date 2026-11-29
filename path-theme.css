@@ -1,0 +1,77 @@
+:root{--night:#102225;--pine:#173034;--panel:#1c3335;--ink:#f4f1e7;--muted:#bec9c5;--gold:#e6d3a7;--red:#d2644f;--line:#638084;--brush:url('assets/brush-stroke.svg')}
+html{scroll-behavior:smooth}
+body{background:#102225;color:#f4f1e7}
+.home-screen{background:linear-gradient(90deg,rgba(4,17,20,.9) 0%,rgba(6,20,23,.72) 36%,rgba(6,20,23,.08) 72%),url('assets/sword-path.png') 60% center/cover no-repeat}
+.home-screen:after{border:0;background:linear-gradient(0deg,#08181bb8,transparent 22%)}
+.home-main h1{font-weight:500;letter-spacing:-.055em;text-shadow:0 5px 25px #071314}
+.home-main p{color:#e3e7e1;text-shadow:0 2px 12px #071314}
+.wordmark{font-weight:500;text-shadow:0 2px 16px #071314}
+.wordmark i{border-color:#e3e9e2;background:linear-gradient(45deg,transparent 45%,#e7ece5 46%,#e7ece5 52%,transparent 53%)}
+.button{background:#f0efe6;border-color:#f0efe6;color:#13292d;border-radius:3px;box-shadow:0 7px 18px #07181a35;transition:transform .22s ease,filter .22s ease,background .22s ease}
+.button:hover{background:#fff;color:#13292d;transform:translateY(-2px);filter:drop-shadow(0 5px 13px #03141765)}
+.button.outline{background:#12272ab3;border-color:#d4dfd6;color:#f4f3eb}
+.button.outline:hover{background:#294b4c;color:#fff}
+.path-list a{position:relative;background:#102b2dc9;border:0;border-left:2px solid #bd5a4c;border-radius:1px;transition:transform .22s ease,background .22s ease}
+.path-list a:hover{background:#f2f1e9;color:#10272a;transform:translateX(7px)}
+.path-list a:hover small{color:#465a5c}
+.topnav-links a,.chapter-strip a{transition:color .2s ease,transform .2s ease}
+.topnav-links a:hover,.chapter-strip a:hover{color:#fff;transform:translateY(-2px)}
+.page-shell{background:linear-gradient(180deg,#102225,#173237 44%,#102225);min-height:100vh}
+.page-nav{background:#0a1b1dd9;border-bottom:1px solid #b6cac05a;backdrop-filter:blur(18px)}
+.page-nav .links a{padding:7px 10px;border-radius:2px;transition:color .2s ease,background .2s ease}
+.page-nav .links a.active,.page-nav .links a:hover{background:var(--brush) center/100% 100% no-repeat;color:#14272a}
+.page-heading{background:linear-gradient(90deg,#081c20e8 0%,#0a2022b5 42%,#0a202217 85%),url('assets/sword-path.png') center 44%/cover no-repeat;border:1px solid #c8d2c060;min-height:235px;align-items:center}
+.page-heading .heading-copy{background:transparent;padding:27px 30px}
+.page-heading h1{font-size:clamp(2.5rem,5vw,4.2rem);color:#fff}
+.page-heading p{color:#e4e9e2}
+.page-heading>.button{margin-right:25px}
+.panel{background:linear-gradient(145deg,#1b3638ed,#152c2feb);border:1px solid #8ea69b70;border-radius:9px;box-shadow:0 16px 35px #06161936}
+.panel h2,.panel h3{color:#f5f1e7}
+.list-row{border-bottom-color:#b7cbc455}
+.field input,.field textarea,.field select,select,input[type="date"],input[type="number"]{background:#0f2427;border:1px solid #829c9b;color:#f7f4eb;border-radius:5px}
+.field input:focus,.field textarea:focus,.field select:focus,select:focus{outline-color:#e7eee5}
+.day-task,.equipment span,.plan-exercise{border-color:#9ab2a376;background:#1b383ae8;border-radius:6px}
+.record-filter button.active{background:var(--brush) center/100% 100% no-repeat;border-color:transparent;color:#10262a}
+.mode-card{display:block;min-height:205px;color:#f5f3e9;text-decoration:none;position:relative;overflow:hidden;transition:transform .22s ease,background .22s ease}
+.mode-card:before{content:"";position:absolute;right:-24px;bottom:-26px;width:150px;height:150px;border:2px solid #b9cfc166;border-radius:50%;box-shadow:0 0 0 18px #b9cfc110,0 0 0 44px #b9cfc10b}
+.mode-card:hover{background:#294c4e;transform:translateY(-4px);color:#fff}
+.mode-card p{color:#c7d4d0;max-width:330px}
+.mode-card .mode-arrow{display:inline-block;color:#e8d7b2;margin-top:15px}
+.conversation-modes{margin-bottom:17px}
+.gym-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px;background:linear-gradient(90deg,#1c3739ef,#173134bb),url('assets/sword-path.png') center 65%/cover}
+.gym-intro h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:3px 0}
+.gym-intro p{color:#c6d3cd;margin:0}
+.gym-week{margin-bottom:16px}
+.gym-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:14px}
+.gym-day{display:grid;gap:1px;justify-items:center;text-align:center;padding:12px 5px;border:1px solid #7d9a9170;background:#132b2d;border-radius:5px;color:#aebebb}
+.gym-day small{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.gym-day strong{font:500 1.45rem Georgia,serif;color:#e7e9e1}
+.gym-day span{font-size:.71rem}
+.gym-day.planned{border-color:#d4d4bd;color:#e8d9b3}
+.gym-day.done{background:#e5e9df;color:#183034}
+.gym-day.done strong{color:#183034}
+.gym-day.current{box-shadow:0 0 0 2px #e6eeea}
+.gym-main-grid{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)}
+.gym-main-grid .panel{min-height:260px}
+.gym-builder{background:linear-gradient(145deg,#264747,#153032)}
+.gym-plan-form{display:flex;align-items:end;gap:12px;max-width:540px}
+.gym-plan-form .field{flex:1;margin:0}
+.gym-plan-form .button{white-space:nowrap}
+.gym-lower-grid{margin-top:16px}
+.gym-details{padding:0}
+.gym-details>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;list-style:none}
+.gym-details>summary::-webkit-details-marker{display:none}
+.gym-details>summary strong,.gym-details>summary small{display:block}
+.gym-details>summary strong{font:500 1.25rem Georgia,serif}
+.gym-details>summary small{color:#b6c4c0;font-size:.78rem;margin-top:4px}
+.gym-details>summary .chevron{font-size:1.4rem;transition:transform .2s ease}
+.gym-details[open]>summary .chevron{transform:rotate(180deg)}
+.gym-detail-body{padding:0 22px 22px;border-top:1px solid #8fa69d55;padding-top:20px}
+.gym-detail-body .equipment{margin-bottom:16px}
+.gym-add-equipment{align-items:end}
+.gym-add-equipment .field{margin:0}
+.gym-add-equipment .button{margin-bottom:16px}
+.gym-custom{border-top:1px solid #8fa69d55;margin-top:16px;padding-top:12px}
+.gym-custom>summary{cursor:pointer;color:#e5d8bc}
+.gym-custom .stack{margin-top:13px}
+@media(max-width:800px){.home-screen{background-position:67% center}.page-heading{min-height:200px;background-position:67% center}.page-heading>.button{margin:0 14px 20px}.gym-main-grid{grid-template-columns:1fr}.gym-week-grid{gap:4px}.gym-day{padding:9px 2px}.gym-day strong{font-size:1.1rem}.gym-day span{font-size:.59rem}.gym-intro{align-items:start;flex-direction:column}.gym-plan-form{align-items:stretch;flex-direction:column}.gym-plan-form .button{width:100%}}

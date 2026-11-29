@@ -12,6 +12,7 @@ function boot(page='gym'){
   vm.createContext(context);
   vm.runInContext(read('schedule-core.js'),context);
   vm.runInContext(read('journey-data.js'),context);
+  vm.runInContext(read('gym-view.js'),context);
   vm.runInContext(read('journey.js').replace(/\}\)\(\);\s*$/,'globalThis.journeyTest={makePlan};})();'),context);
   return {context,storage,root,recordsList,events};
 }
@@ -30,6 +31,8 @@ test('Home check-ins persist and gym plans use only recorded equipment',()=>{
   D.setRecord('2026-12-08','gym',{status:'completed'});
   assert.equal(D.record('2026-12-08','gym').status,'completed');
   assert.ok(storage.get('journey-hub-v1'));
+  assert.ok(D.data.gym.equipment.some(x=>x.name==='Smith machine'));
+  D.data.gym.equipment=[];
   let plan=context.journeyTest.makePlan('triceps');
   assert.equal(plan.exercises.length,0);
   D.data.gym.equipment.push({name:'Dumbbells'});
@@ -48,6 +51,15 @@ test('every chapter renders its main controls',()=>{
     assert.ok(root.innerHTML.length>300,page);
     assert.ok(root.innerHTML.includes('The Path'),page);
   }
+});
+
+test('Conversation offers both speaking modes and Gym keeps equipment setup collapsed',()=>{
+  const conversation=boot('conversation').root.innerHTML;
+  assert.match(conversation,/conversation-practice\.html\?view=interview/);
+  assert.match(conversation,/conversation-practice\.html\?view=reading/);
+  const gym=boot('gym').root.innerHTML;
+  assert.match(gym,/<details class="panel gym-details"><summary><span><strong>Equipment & machines/);
+  assert.match(gym,/Smith machine/);
 });
 
 test('Chronicle renders combined schedule summary and timeline',async()=>{

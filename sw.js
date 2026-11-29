@@ -1,5 +1,10 @@
-const CACHE = "prepdesk-shell-v13";
-const APP_FILES = ["./", "./index.html", "./today.html", "./records.html", "./habits.html", "./gym.html", "./conversation.html", "./path-settings.html", "./aptitude.html", "./engineer.html", "./journey.css?v=1", "./chapter-theme.css?v=1", "./schedule-core.js?v=1", "./journey-data.js?v=1", "./journey.js?v=2", "./assets/journey-home.png", "./engineer.css?v=1", "./engineer.js?v=2", "./styles.css?v=20261112-reading1", "./app.js?v=20261129-hub1", "./manifest.webmanifest", "./icon.svg", "./data/quant.json?v=20261105-audited4", "./data/reasoning.json?v=20261105-audited4", "./data/verbal.json?v=20261105-audited4", "./data/original.json?v=20261129-original1", "./data/interview_prompts.json?v=20261105-interview1"];
+const CACHE = "prepdesk-shell-v14";
+const APP_FILES = [
+  "./", "./index.html", "./today.html", "./records.html", "./habits.html", "./gym.html", "./conversation.html", "./conversation-practice.html", "./path-settings.html", "./aptitude.html", "./engineer.html",
+  "./journey.css?v=2", "./path-theme.css?v=1", "./chapter-theme.css?v=2", "./schedule-core.js?v=1", "./journey-data.js?v=2", "./journey.js?v=3", "./gym-view.js?v=1",
+  "./assets/sword-path.png", "./assets/brush-stroke.svg", "./engineer.css?v=1", "./engineer.js?v=3", "./styles.css?v=20261112-reading1", "./app.js?v=20261129-chapters2", "./manifest.webmanifest", "./icon.svg",
+  "./data/quant.json?v=20261105-audited4", "./data/reasoning.json?v=20261105-audited4", "./data/verbal.json?v=20261105-audited4", "./data/original.json?v=20261129-original1", "./data/interview_prompts.json?v=20261105-interview1"
+];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
 });
