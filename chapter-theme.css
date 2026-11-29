@@ -35,6 +35,7 @@ html{background:#10272b;scroll-behavior:smooth}body{background:#10272b;color:#f3
 .card,.modal{background:#cbd6ce;border-color:#9cafaa;color:#153234}
 .card.hero{background:linear-gradient(90deg,#091b1eed,#102a2da8),url('assets/sword-path.png') 66% 54%/cover no-repeat;border-color:#79918b;color:#f3f0e6}
 .card.hero h2,.card.hero p{color:#f3f0e6}
+.card.hero .eyebrow{color:#e7d6b5}
 .card .sub,.card .subtle-line,.card .kpi-label,.card .kpi-foot,.card .field-help,.card .preset-info,.card .list-main small,.card .list-end,.metric span,.item small,.task small{color:#3c5855}
 .card .section-title p,.card .muted{color:#3c5855}
 .card .eyebrow{color:#644e3d}
