@@ -33,7 +33,10 @@ html{background:#10272b;scroll-behavior:smooth}body{background:#10272b;color:#f3
 /* Muted mist surfaces keep the chapters readable against the moonlit background. */
 :root{--paper:#cbd6ce;--line:#9cafaa;--muted:#405b58;--teal2:#bdcec4;--peach:#d9d0bd;--red-soft:#e8cdc6;--green-soft:#bfd6c5}
 .card,.modal{background:#cbd6ce;border-color:#9cafaa;color:#153234}
+.card.hero{background:linear-gradient(90deg,#091b1eed,#102a2da8),url('assets/sword-path.png') 66% 54%/cover no-repeat;border-color:#79918b;color:#f3f0e6}
+.card.hero h2,.card.hero p{color:#f3f0e6}
 .card .sub,.card .subtle-line,.card .kpi-label,.card .kpi-foot,.card .field-help,.card .preset-info,.card .list-main small,.card .list-end,.metric span,.item small,.task small{color:#3c5855}
+.card .section-title p,.card .muted{color:#3c5855}
 .card .eyebrow{color:#644e3d}
 .field input,.field select,.field textarea,.control-input,.task select,.search,.inline-form input,.reading-form>input,.interview-filter select,.interview-step textarea,.chat-compose textarea{background:#e1e8df;border-color:#9bb0a7;color:#153234}
 input::placeholder,textarea::placeholder{color:#5b716b;opacity:1}
