@@ -75,3 +75,26 @@ body{background:#102225;color:#f4f1e7}
 .gym-custom>summary{cursor:pointer;color:#e5d8bc}
 .gym-custom .stack{margin-top:13px}
 @media(max-width:800px){.home-screen{background-position:67% center}.page-heading{min-height:200px;background-position:67% center}.page-heading>.button{margin:0 14px 20px}.gym-main-grid{grid-template-columns:1fr}.gym-week-grid{gap:4px}.gym-day{padding:9px 2px}.gym-day strong{font-size:1.1rem}.gym-day span{font-size:.59rem}.gym-intro{align-items:start;flex-direction:column}.gym-plan-form{align-items:stretch;flex-direction:column}.gym-plan-form .button{width:100%}}
+
+/* The home screen is a chapter menu, like a quiet game title screen. */
+.home-screen{background:linear-gradient(90deg,#061417a8 0%,#0614176c 29%,#06141708 65%),url('assets/sword-path.png') 59% center/cover no-repeat}
+.home-screen:after{background:linear-gradient(0deg,#07191b75,transparent 27%)}
+.home-inner{padding:30px clamp(24px,4.5vw,88px) 20px}
+.home-mast{display:flex;align-items:center;justify-content:space-between;gap:18px;color:#dae3de;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 2px 12px #061417}
+.home-mast span:first-child{font:500 1.45rem Georgia,serif;letter-spacing:.07em;text-transform:none;color:#edf0e8}
+.home-main{align-items:flex-start;max-width:none;padding:clamp(64px,9vh,110px) 0 35px}
+.home-menu{display:grid;gap:9px;width:min(570px,44vw);min-width:340px;margin-left:-12px}
+.home-menu a{display:flex;align-items:center;min-height:63px;padding:7px 28px;color:#dce6e1;text-decoration:none;text-transform:uppercase;font:400 clamp(1.25rem,1.55vw,1.85rem)/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.015em;text-shadow:0 3px 11px #061417a6;transition:color .18s ease,transform .18s ease,opacity .18s ease;position:relative;isolation:isolate}
+.home-menu a:before{content:"";position:absolute;z-index:-1;inset:0;background:url('assets/home-menu-brush.svg') left center/100% 100% no-repeat;opacity:0;transform:scaleX(.96);transform-origin:left center;transition:opacity .2s ease,transform .25s ease}
+.home-menu a.menu-primary:before,.home-menu a:hover:before,.home-menu a:focus-visible:before{opacity:1;transform:scaleX(1)}
+.home-menu a.menu-primary,.home-menu a:hover,.home-menu a:focus-visible{color:#102427;text-shadow:none;transform:translateX(2px)}
+.home-menu:has(a:hover) a.menu-primary:not(:hover):before,.home-menu:has(a:focus-visible) a.menu-primary:not(:focus-visible):before{opacity:0}
+.home-menu:has(a:hover) a.menu-primary:not(:hover),.home-menu:has(a:focus-visible) a.menu-primary:not(:focus-visible){color:#dce6e1;text-shadow:0 3px 11px #061417a6;transform:none}
+.home-menu a:focus-visible{outline:2px solid #e6ede5;outline-offset:3px}
+.home-foot{max-width:570px;border:0;padding:0;color:#c5d2ce;font-size:.73rem;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:800px){.home-screen{background-position:61% center}.home-menu{width:min(500px,68vw);min-width:0}.home-menu a{min-height:58px}.home-main{padding-top:70px}}
+@media(max-width:560px){.home-screen{background:linear-gradient(90deg,#061417da,#06141770 75%),url('assets/sword-path.png') 66% center/cover no-repeat}.home-inner{padding:22px 21px 18px}.home-mast span:last-child{font-size:.62rem;letter-spacing:.08em}.home-main{padding-top:55px}.home-menu{width:min(100%,440px);gap:6px;margin-left:-8px}.home-menu a{min-height:53px;padding:6px 20px;font-size:1.22rem}.home-foot{display:grid;gap:4px;font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.home-menu a,.home-menu a:before{transition:none}}
+.button{background:#d8e2d8;border-color:#d8e2d8;color:#173335}
+.button:hover{background:#e6ede4;color:#173335}
+.gym-day.done{background:#cad9cc;color:#183034}
