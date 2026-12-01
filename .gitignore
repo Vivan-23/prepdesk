@@ -20,6 +20,7 @@
 /data/scrape_log.json
 *.pdf
 *.log
+/data/answer-key-audit-current.json
 
 # Operating system files
 Thumbs.db

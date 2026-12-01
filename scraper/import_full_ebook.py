@@ -141,6 +141,11 @@ def main():
                 stats["duplicates"]+=1; continue
             seen.add(norm(stem))
             rows.append({"id":ident,"category":"quant","topic":topic,"source_topic":section,"difficulty":None,"question":stem,"passage":None,"options":opts,"answer":answer,"explanation":solution or None,"images":[],"source":"quantitative-aptitude-ebook","url":f"data/sources/QUANTITATIVE-APTITUDE-FULL-EBOOK.pdf#page={page_i}"})
+    # Preserve independently reviewed corrections and quarantine decisions on re-import.
+    overrides_path = DATA / "answer-key-overrides.json"
+    overrides = json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path.exists() else {}
+    for row in rows:
+        row.update(overrides.get(row["id"], {}))
     existing.extend(rows)
     category_path.write_text(json.dumps(existing,ensure_ascii=False,indent=2),encoding="utf-8")
     (DATA/"ebook_rejected.json").write_text(json.dumps(rejects,ensure_ascii=False,indent=2),encoding="utf-8")

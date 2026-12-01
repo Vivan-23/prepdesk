@@ -1,6 +1,6 @@
 # The Path · Daily Journey
 
-The Path opens on a story-inspired Home screen. Its Aptitude chapter contains a 2,775-question practice bank. The other chapters are Engineer OS, Gym, Habits, and Conversation skills. **Start My Day** lists work across chapters; **The Chronicle** brings their saved records together. Everything stays in this browser unless you explicitly use the optional Groq coach.
+The Path opens on a story-inspired Home screen. Its Aptitude chapter contains a 1,945-question active practice bank (830 additional imported or ambiguous questions are withheld after the 1 December answer-key audit). The other chapters are Engineer OS, Gym, Habits, and Conversation skills. **Start My Day** lists work across chapters; **The Chronicle** brings their saved records together. Everything stays in this browser unless you explicitly use the optional Groq coach.
 
 ## Open The Path on this PC
 

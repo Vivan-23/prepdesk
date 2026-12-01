@@ -1,3 +1,5 @@
+> **1 December 2026 answer-key audit:** 43 keys corrected; 830 questions withheld; 1,945 active. The original 2,775 records are retained. See [the full audit](ANSWER_KEY_AUDIT.md) for coverage and limitations.
+
 # Placement Aptitude and Reasoning Practice Dataset
 
 **Total: 2775 answer-indexed questions** (1843 quantitative, 688 reasoning, 244 verbal). This includes 920 newly authored questions with worked explanations: 300 quantitative, 500 reasoning, and 120 verbal. The existing 1855-item source bank remains intact.

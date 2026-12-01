@@ -1,7 +1,7 @@
 /* Prepdesk: a local-first placement practice app. Progress lives in IndexedDB. */
 (() => {
   "use strict";
-  const BANK_VERSION = "2026-11-29-2775-original-v1";
+  const BANK_VERSION = "2026-12-01-answer-audit-v1";
   const DB_NAME = "prepdesk-local";
   const conversationMode=document.body?.dataset?.mode==="conversation";
   const DB_VERSION = 1;
@@ -9,7 +9,7 @@
   const CATEGORY_LABEL = {quant:"Quantitative", reasoning:"Reasoning", verbal:"Verbal"};
   const DURATION_TARGETS = {20:15, 45:35, 120:90};
   const REVIEW_DAYS = [0,1,3,7,14,30,60];
-  const FILES = ["data/quant.json?v=20261105-audited4", "data/reasoning.json?v=20261105-audited4", "data/verbal.json?v=20261105-audited4", "data/original.json?v=20261129-original1"];
+  const FILES = ["data/quant.json?v=20261201-keyaudit1", "data/reasoning.json?v=20261105-audited4", "data/verbal.json?v=20261201-keyaudit1", "data/original.json?v=20261201-keyaudit1"];
   const $ = s => document.querySelector(s);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const uid = () => crypto.randomUUID ? crypto.randomUUID() : `p-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -83,7 +83,11 @@
   async function hydrate(){
     state.attempts=await getAll("attempts");state.reviews=await getAll("reviews");state.sessions=await getAll("sessions");state.plans=await getAll("plans");
     state.settings={};for(const item of await getAll("settings"))state.settings[item.key]=item.value;
-    state.bankById=new Map(state.bank.map(q=>[q.id,q]));
+    state.fullBank??=state.bank;
+    await repairSavedGrading();
+    state.attempts=state.attempts.filter(a=>!a.auditExcluded);state.reviews=state.reviews.filter(r=>!r.auditExcluded);
+    state.bankById=new Map(state.fullBank.map(q=>[q.id,q]));
+    state.bank=state.fullBank.filter(q=>q.auditStatus!=="quarantined");
     state.coachMessages=state.settings.coachMessages||[];
     state.interviewRecords=state.settings.interviewRecords||[];
     state.readingRecords=state.settings.readingRecords||[];
@@ -100,6 +104,39 @@
     }catch(error){
       $("#boot").innerHTML=`<div class="boot-mark">!</div><div><strong>The Path could not open</strong><p>${esc(error.message)}. Start the local server and reload.</p></div>`;
     }
+  }
+
+  function repairedHistory(bank,attempts,reviews,sessions){
+    const byId=new Map(bank.map(q=>[q.id,q])),excluded=id=>byId.get(id)?.auditStatus==="quarantined";
+    const checked=id=>byId.get(id)?.auditStatus==="verified";
+    const nextAttempts=attempts.map(a=>excluded(a.questionId)?{...a,auditExcluded:true}:checked(a.questionId)&&a.correct!==(a.choice===byId.get(a.questionId).answer)?{...a,correct:a.choice===byId.get(a.questionId).answer,answerKeyCorrected:true}:a);
+    const nextReviews=reviews.map(r=>{
+      if(excluded(r.questionId))return {...r,auditExcluded:true};
+      if(!checked(r.questionId))return r;
+      const history=nextAttempts.filter(a=>a.questionId===r.questionId).sort((a,b)=>a.answeredAt-b.answeredAt);if(!history.length)return r;
+      const rebuilt={...r,repetitions:0,lapses:0,intervalIndex:0};delete rebuilt.lastMissAt;
+      for(const a of history){rebuilt.repetitions++;rebuilt.lastAnsweredAt=a.answeredAt;rebuilt.lastChoice=a.choice;rebuilt.lastCorrect=a.correct;
+        if(a.correct){rebuilt.intervalIndex=Math.min(REVIEW_DAYS.length-1,rebuilt.intervalIndex+1);rebuilt.dueAt=a.answeredAt+REVIEW_DAYS[rebuilt.intervalIndex]*86400000;}
+        else{rebuilt.intervalIndex=0;rebuilt.lapses++;rebuilt.lastMissAt=a.answeredAt;rebuilt.dueAt=a.answeredAt;}
+      }return rebuilt;
+    });
+    const nextSessions=sessions.map(s=>{
+      const held=(s.answers||[]).filter(a=>excluded(a.questionId)),removed=(s.questionIds||[]).filter(excluded);
+      const answers=(s.answers||[]).filter(a=>!excluded(a.questionId)).map(a=>checked(a.questionId)?{...a,correct:a.choice===byId.get(a.questionId).answer}:a);
+      const questionIds=(s.questionIds||[]).filter(id=>!excluded(id));
+      const revised={...s,answers,questionIds};
+      if(held.length)revised.auditExcludedAnswers=[...(s.auditExcludedAnswers||[]),...held];
+      if(removed.length){revised.auditOriginalQuestionIds=s.auditOriginalQuestionIds||s.questionIds;const current=questionIds.indexOf(s.questionIds[s.index||0]);revised.index=current>=0?current:Math.max(0,Math.min(s.index||0,questionIds.length-1));if(!questionIds.length&&s.status==='in-progress')revised.status='cancelled';}
+      if(s.status==='completed'){revised.answered=answers.length;revised.correct=answers.filter(a=>a.correct).length;}
+      return revised;
+    });
+    return {attempts:nextAttempts,reviews:nextReviews,sessions:nextSessions};
+  }
+  async function repairSavedGrading(){
+    const fixed=repairedHistory(state.fullBank||state.bank,state.attempts,state.reviews,state.sessions);
+    const changed=Object.keys(fixed).some(k=>JSON.stringify(fixed[k])!==JSON.stringify(state[k]));if(!changed)return;
+    await new Promise((resolve,reject)=>{const tx=state.db.transaction(['attempts','reviews','sessions'],'readwrite');for(const [store,rows] of Object.entries(fixed))for(const row of rows)tx.objectStore(store).put(row);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
+    Object.assign(state,fixed);
   }
 
   function allTopicKeys(){return [...new Set(state.bank.map(q=>`${q.category}::${q.topic}`))].sort((a,b)=>a.localeCompare(b));}

@@ -53,11 +53,13 @@
       "to shake it off",
       "No error"
     ],
-    "answer": 0,
-    "explanation": "The page gives the corrected phrase as “When I catch cold.”",
+    "answer": 3,
+    "explanation": "There is no grammatical error. “Get a cold” is standard English, and “it takes me weeks to shake it off” is grammatical.",
     "images": [],
     "source": "indiabix",
-    "url": "https://www.indiabix.com/online-test/verbal-ability-test/25"
+    "url": "https://www.indiabix.com/online-test/verbal-ability-test/25",
+    "auditStatus": "verified",
+    "evidence": "https://dictionary.cambridge.org/dictionary/learner-english/get"
   },
   {
     "id": "freshersnow-wipro-english-language-questions-and-answers-001",
@@ -905,7 +907,7 @@
     "topic": "idioms-phrases",
     "source_topic": "Verbal Ability - Idioms and Phrases",
     "difficulty": null,
-    "question": "To keeps one's temper",
+    "question": "To keep one's temper",
     "passage": null,
     "options": [
       "To become hungry",
@@ -914,11 +916,13 @@
       "To be aloof from",
       "None of these"
     ],
-    "answer": 1,
-    "explanation": null,
+    "answer": 4,
+    "explanation": "To keep your temper means to remain calm and avoid becoming angry. None of the listed descriptions states that meaning.",
     "images": [],
     "source": "indiabix",
-    "url": "https://www.indiabix.com/verbal-ability/idioms-and-phrases/"
+    "url": "https://www.indiabix.com/verbal-ability/idioms-and-phrases/",
+    "auditStatus": "verified",
+    "evidence": "https://dictionary.cambridge.org/us/dictionary/english/keep-temper"
   },
   {
     "id": "indiabix-idioms-phrases-9ca112101d",
@@ -935,11 +939,13 @@
       "To deal with a person who is more than one's match",
       "None of these"
     ],
-    "answer": 1,
-    "explanation": null,
+    "answer": 3,
+    "explanation": "To catch a Tartar means to encounter someone unexpectedly formidable or more than a match for you; it does not simply mean catching a dangerous person.",
     "images": [],
     "source": "indiabix",
-    "url": "https://www.indiabix.com/verbal-ability/idioms-and-phrases/"
+    "url": "https://www.indiabix.com/verbal-ability/idioms-and-phrases/",
+    "auditStatus": "verified",
+    "evidence": "https://www.dictionary.com/browse/catch-a-tartar"
   },
   {
     "id": "indiabix-idioms-phrases-a7565ed55a",
@@ -1328,7 +1334,9 @@
     "explanation": null,
     "images": [],
     "source": "indiabix",
-    "url": "https://www.indiabix.com/verbal-ability/sentence-correction/"
+    "url": "https://www.indiabix.com/verbal-ability/sentence-correction/",
+    "auditStatus": "quarantined",
+    "auditReason": "Ambiguous exercise: the original is grammatical, but a listed paraphrase is also grammatical. Requires a clearer correction instruction."
   },
   {
     "id": "indiabix-sentence-correction-a4b2818079",

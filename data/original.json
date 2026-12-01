@@ -17737,7 +17737,9 @@
     "explanation": "“resilient” means “robust”. Its opposite is “fragile”.",
     "images": [],
     "source": "Original · The Path",
-    "url": null
+    "url": null,
+    "auditStatus": "quarantined",
+    "auditReason": "More than one defensible synonym/antonym among the choices without context."
   },
   {
     "id": "original-0888",
@@ -17977,7 +17979,9 @@
     "explanation": "“transparent” means “open”. Its opposite is “opaque”.",
     "images": [],
     "source": "Original · The Path",
-    "url": null
+    "url": null,
+    "auditStatus": "quarantined",
+    "auditReason": "More than one defensible synonym/antonym among the choices without context."
   },
   {
     "id": "original-0900",
@@ -18017,7 +18021,9 @@
     "explanation": "“vigilant” means “watchful”. Its opposite is “careless”.",
     "images": [],
     "source": "Original · The Path",
-    "url": null
+    "url": null,
+    "auditStatus": "quarantined",
+    "auditReason": "More than one defensible synonym/antonym among the choices without context."
   },
   {
     "id": "original-0902",
@@ -18137,7 +18143,9 @@
     "explanation": "“wary” means “cautious”. Its opposite is “trusting”.",
     "images": [],
     "source": "Original · The Path",
-    "url": null
+    "url": null,
+    "auditStatus": "quarantined",
+    "auditReason": "More than one defensible synonym/antonym among the choices without context."
   },
   {
     "id": "original-0908",
@@ -18157,7 +18165,9 @@
     "explanation": "The opposite of “wary” is “trusting”. A close meaning is “cautious”.",
     "images": [],
     "source": "Original · The Path",
-    "url": null
+    "url": null,
+    "auditStatus": "quarantined",
+    "auditReason": "More than one defensible synonym/antonym among the choices without context."
   },
   {
     "id": "original-0909",
