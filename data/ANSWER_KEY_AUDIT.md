@@ -19,6 +19,12 @@ The 120 original vocabulary items were reviewed for their intended synonyms/anto
 
 ## Records and reproducibility
 
+### Follow-up: committee questions
+
+All 16 committee questions were checked again by enumerating every possible subset of people. The active question has the correct answer, 756. All 15 ebook committee questions are already withheld, including nine with no correct option and one with a wrong key despite a valid option. Five have correct keys but remain withheld pending repair/review of their worked explanations.
+
+The reported 5-men, 3-women, 4-person committee question has **65** possible committees: C(8,4) − C(5,4) = 70 − 5. Its options (52, 56, 60, 64) contain no correct answer, so it stays out of practice and its past attempts are excluded from accuracy. Regression tests cover this question and all 16 committee calculations.
+
 - `answer-key-audit.json` preserves the before-correction findings, options, marked answers, expected results, and manual findings.
 - `answer-key-overrides.json` preserves corrected keys and quarantine metadata across re-imports.
 - `node scraper/audit_answer_keys.cjs` runs the independent checks again.
