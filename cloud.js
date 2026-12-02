@@ -2,9 +2,9 @@
  'use strict';
  const config=window.PathCloudConfig, KEY='path-cloud-session', account=document.getElementById('cloud-account');
  const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let session=null, busy=false, message='', refreshPromise;
+ let session=null, busy=false, message='', refreshPromise,refreshSession,gymRequest=0;
  try{session=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}
- const remember=value=>{session=value;if(value)localStorage.setItem(KEY,JSON.stringify(value));else localStorage.removeItem(KEY);};
+ const remember=value=>{if(session?.user?.id!==value?.user?.id){gymRequest++;window.JourneyData?.setCloudGym(value?.user?.id||null);}session=value;if(value)localStorage.setItem(KEY,JSON.stringify(value));else localStorage.removeItem(KEY);};
  async function raw(path,body,token,method='POST'){
   const response=await fetch(config.url+path,{method,headers:{apikey:config.key,...(token?{Authorization:`Bearer ${token}`} : {}),'Content-Type':'application/json',...(path.includes('on_conflict=')?{Prefer:'resolution=merge-duplicates'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
   const result=await response.json().catch(()=>null);
@@ -14,11 +14,34 @@
  async function token(){
   if(!session)throw Error('Sign in to your Cloud account first.');
   if(session.expires_at*1000>Date.now()+60000)return session.access_token;
-  if(!refreshPromise)refreshPromise=raw('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(s=>{remember({...s,expires_at:Math.floor(Date.now()/1000)+s.expires_in});return s.access_token;}).catch(e=>{if(/invalid|expired|refresh token/i.test(e.message))remember(null);throw e;}).finally(()=>refreshPromise=null);
+  const current=session;
+  if(!refreshPromise||refreshSession!==current.refresh_token){
+   refreshSession=current.refresh_token;
+   const refreshing=raw('/auth/v1/token?grant_type=refresh_token',{refresh_token:current.refresh_token}).then(s=>{
+    if(session?.user?.id!==current.user.id||session?.refresh_token!==current.refresh_token)throw Error('Account changed. Please try again.');
+    remember({...s,expires_at:Math.floor(Date.now()/1000)+s.expires_in});return s.access_token;
+   }).catch(e=>{if(session?.user?.id===current.user.id&&session?.refresh_token===current.refresh_token&&/invalid|expired|refresh token/i.test(e.message))remember(null);throw e;}).finally(()=>{if(refreshPromise===refreshing)refreshPromise=null;});
+   refreshPromise=refreshing;
+  }
   return refreshPromise;
  }
  async function api(path,body,method='GET'){
   return raw('/rest/v1/'+path,body,await token(),method);
+ }
+ async function refreshGym(){
+  const request=++gymRequest,userId=session?.user?.id,D=window.JourneyData;
+  if(!D)return;
+  if(D.gymCloudState().userId!==userId)D.setCloudGym(userId||null);
+  if(!userId)return;
+  try{
+   const rows=[],pageSize=1000;
+   for(let offset=0;;offset+=pageSize){
+    const page=await api('path_activities?select=user_id,source,external_id,date,module,title,status,minutes,details,updated_at&user_id=eq.'+encodeURIComponent(userId)+'&source=eq.instincts&module=eq.gym&order=date.desc,external_id.asc&limit='+pageSize+'&offset='+offset);
+    if(request!==gymRequest||session?.user?.id!==userId)return;
+    rows.push(...page);if(page.length<pageSize)break;
+   }
+   D.setCloudGym(userId,rows);
+  }catch(error){if(request===gymRequest&&session?.user?.id===userId)D.setCloudGym(userId,D.gymCloudState().rows,'Instincts progress could not be refreshed: '+error.message);}
  }
  function show(){
   const name=document.getElementById('home-user-name'),detail=document.getElementById('home-user-detail'),initial=document.getElementById('home-user-initial');
@@ -76,10 +99,10 @@
   }catch(e){el.innerHTML=`<h2>Shared activity history</h2><p>${E(e.message)}. Check database setup in <a href="cloud.html">Cloud account</a>.</p>`;}
  }
  async function act(action){if(busy)return;busy=true;message='Connecting…';show();try{
-  if(action==='auto'){const key='path-cloud-auto:'+session.user.id;localStorage.setItem(key,localStorage.getItem(key)==='yes'?'no':'yes');message=localStorage.getItem(key)==='yes'?'Automatic activity sync enabled.':'Automatic activity sync paused.';}if(action==='sync'){message=`Synced ${await sync()} activity records.`;await feed();}
+  if(action==='auto'){const key='path-cloud-auto:'+session.user.id;localStorage.setItem(key,localStorage.getItem(key)==='yes'?'no':'yes');message=localStorage.getItem(key)==='yes'?'Automatic activity sync enabled.':'Automatic activity sync paused.';}if(action==='sync'){message=`Synced ${await sync()} activity records.`;await refreshGym();await feed();}
   if(action==='backup'){await api('path_backups',{user_id:session.user.id,payload:await snapshot()},'POST');message='Browser backup saved to your account.';}
   if(action==='download'){const rows=await api('path_backups?select=payload&order=created_at.desc&limit=1');if(!rows.length)throw Error('No cloud backup exists yet');const url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='the-path-cloud-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message='Backup downloaded. This does not replace your current browser records.';}
-  if(action==='out'){try{await raw('/auth/v1/logout',{},await token());}finally{remember(null);}message='Signed out.';await feed();}
+  if(action==='out'){try{await raw('/auth/v1/logout',{},await token());}finally{remember(null);await refreshGym();}message='Signed out.';await feed();}
  }catch(e){message=e.message;}finally{busy=false;show();}}
  if(account){account.addEventListener('click',e=>{const b=e.target.closest('[data-cloud]');if(b)act(b.dataset.cloud);});account.addEventListener('submit',async e=>{if(e.target.id!=='cloud-login')return;e.preventDefault();const email=new FormData(e.target).get('email');busy=true;message='Sending…';show();try{await raw('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+'/cloud.html'),{email,create_user:true});message='Check your email for the sign-in link.';}catch(e){message=e.message;}busy=false;show();});}
  async function init(){
@@ -88,8 +111,9 @@
    const access=hash.get('access_token'),refresh=hash.get('refresh_token');history.replaceState(null,'',location.pathname);
    try{const user=await raw('/auth/v1/user',undefined,access,'GET');remember({access_token:access,refresh_token:refresh,expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600),user});message='Signed in. Sync your activities or save your first backup.';}catch(e){message=e.message;}
   }else if(hash.has('error_description')){message=hash.get('error_description');history.replaceState(null,'',location.pathname);}
-  show();await feed();
+  show();await refreshGym();await feed();
  }
-  window.PathCloud={collect,sync};init();
+  window.PathCloud={collect,sync,refreshGym};window.PathCloud.ready=init();
+ window.addEventListener?.('storage',event=>{if(event.key===KEY){try{session=JSON.parse(event.newValue||'null');}catch{session=null;}show();refreshGym();}});
 setInterval(async()=>{if(!session||busy||document.hidden||localStorage.getItem('path-cloud-auto:'+session.user.id)!=='yes')return;busy=true;try{await sync();message='Activities synced at '+new Date().toLocaleTimeString();await feed();}catch(e){message='Sync needs attention: '+e.message;}finally{busy=false;show();}},60000);
 })();
