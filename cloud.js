@@ -28,6 +28,11 @@
  async function api(path,body,method='GET'){
   return raw('/rest/v1/'+path,body,await token(),method);
  }
+ function googleSignIn(){
+  // Google returns to Supabase's /auth/v1/callback; Supabase then returns here.
+  const params=new URLSearchParams({provider:'google',redirect_to:location.origin+'/cloud.html',prompt:'select_account'});
+  location.assign(config.url+'/auth/v1/authorize?'+params);
+ }
  async function refreshGym(){
   const request=++gymRequest,userId=session?.user?.id,D=window.JourneyData;
   if(!D)return;
@@ -51,7 +56,7 @@
    name.title=user?.email||'Sign in to The Path';
   }
   if(!account)return;
-  account.innerHTML=`<div role="status">${E(message)}</div>${session?`<p>Signed in as <strong>${E(session.user?.email||'your account')}</strong></p><p class="small muted">Account ID: ${E(session.user.id)}</p><p>Sync sends your daily activity records to your private cloud history. Download a backup before switching devices.</p><div class="vocab-actions"><button class="button" data-cloud="sync">Sync activities</button><button class="button outline" data-cloud="backup">Back up browser records</button><button class="button outline" data-cloud="download">Download latest cloud backup</button><button class="button outline" data-cloud="auto">${localStorage.getItem("path-cloud-auto:"+session.user.id)==="yes"?"Pause automatic sync":"Enable automatic sync"}</button><button class="text-button" data-cloud="out">Sign out</button></div>`:`<form id="cloud-login"><div class="field"><label for="cloud-email">Email</label><input type="email" id="cloud-email" name="email" autocomplete="email" required></div><button class="button">Send sign-in link</button><p class="small muted">Open the email link on this device to sign in. Records upload when you choose Sync or Back up.</p></form>`}`;
+  account.innerHTML=`<div role="status">${E(message)}</div>${session?`<p>Signed in as <strong>${E(session.user?.email||'your account')}</strong></p><p class="small muted">Account ID: ${E(session.user.id)}</p><p>Sync sends your daily activity records to your private cloud history. Download a backup before switching devices.</p><div class="vocab-actions"><button class="button" data-cloud="sync">Sync activities</button><button class="button outline" data-cloud="backup">Back up browser records</button><button class="button outline" data-cloud="download">Download latest cloud backup</button><button class="button outline" data-cloud="auto">${localStorage.getItem("path-cloud-auto:"+session.user.id)==="yes"?"Pause automatic sync":"Enable automatic sync"}</button><button class="text-button" data-cloud="out">Sign out</button></div>`:`<button type="button" class="button" data-cloud="google">Continue with Google</button><p class="small muted">Use the same Google email as your existing account to access your records. No sign-in email needed.</p><details><summary>Or sign in with an email link</summary><form id="cloud-login"><div class="field"><label for="cloud-email">Email</label><input type="email" id="cloud-email" name="email" autocomplete="email" required></div><button class="button">Send sign-in link</button><p class="small muted">Open the email link on this device to sign in. Records upload when you choose Sync or Back up.</p></form></details>`}`;
   account.querySelectorAll('button').forEach(b=>b.disabled=busy);
  }
  function collect(hub,engineer,prep){
@@ -99,6 +104,7 @@
   }catch(e){el.innerHTML=`<h2>Shared activity history</h2><p>${E(e.message)}. Check database setup in <a href="cloud.html">Cloud account</a>.</p>`;}
  }
  async function act(action){if(busy)return;busy=true;message='Connecting…';show();try{
+  if(action==='google'){message='Opening Google sign-in…';show();googleSignIn();return;}
   if(action==='auto'){const key='path-cloud-auto:'+session.user.id;localStorage.setItem(key,localStorage.getItem(key)==='yes'?'no':'yes');message=localStorage.getItem(key)==='yes'?'Automatic activity sync enabled.':'Automatic activity sync paused.';}if(action==='sync'){message=`Synced ${await sync()} activity records.`;await refreshGym();await feed();}
   if(action==='backup'){await api('path_backups',{user_id:session.user.id,payload:await snapshot()},'POST');message='Browser backup saved to your account.';}
   if(action==='download'){const rows=await api('path_backups?select=payload&order=created_at.desc&limit=1');if(!rows.length)throw Error('No cloud backup exists yet');const url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='the-path-cloud-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message='Backup downloaded. This does not replace your current browser records.';}
@@ -109,8 +115,8 @@
   const hash=new URLSearchParams(location.hash.slice(1));
   if(hash.has('access_token')){
    const access=hash.get('access_token'),refresh=hash.get('refresh_token');history.replaceState(null,'',location.pathname);
-   try{const user=await raw('/auth/v1/user',undefined,access,'GET');remember({access_token:access,refresh_token:refresh,expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600),user});message='Signed in. Sync your activities or save your first backup.';}catch(e){message=e.message;}
-  }else if(hash.has('error_description')){message=hash.get('error_description');history.replaceState(null,'',location.pathname);}
+   try{if(!access||!refresh)throw Error('Sign-in was incomplete. Please try Continue with Google again.');const user=await raw('/auth/v1/user',undefined,access,'GET');remember({access_token:access,refresh_token:refresh,expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600),user});message='Signed in. Your cloud progress is ready.';}catch(e){message=e.message;}
+  }else if(hash.has('error_description')||hash.has('error')){message='Sign-in could not be completed: '+(hash.get('error_description')||hash.get('error'));history.replaceState(null,'',location.pathname);}
   show();await refreshGym();await feed();
  }
   window.PathCloud={collect,sync,refreshGym};window.PathCloud.ready=init();
